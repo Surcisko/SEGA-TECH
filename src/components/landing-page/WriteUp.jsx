@@ -9,7 +9,7 @@ export const WriteUp = () => {
         <div className="w-40 mx-auto border-b-2 border-gray-300 p-1"></div>
       </div>
 
-      <p className="text-center p-10 px-80">
+      <p className="text-center px-2 md:px-40 lg:px-70 xl:px-100 2xl:px-125  py-6">
         SEGA TECHNOLOGIES provides full spectrum IT services. We are Information
         technology managers with proven expertise in hardware
         supply/installation, software procurement and installation, upgrades and
@@ -18,7 +18,7 @@ export const WriteUp = () => {
         site applications.
       </p>
 
-      <button className="block w-fit mx-auto  bg-gray-500 py-3 px-10 text-center">
+      <button className="w-fit block mx-auto bg-gray-600 py-3 px-10 text-center text-white hover:bg-gray-500 hover:scale-105 transition-all duration-200 ease-in-out cursor-pointer">
         Read More
       </button>
     </div>

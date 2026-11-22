@@ -16,14 +16,14 @@ export const Footer = () => {
   const [isactive, setIsactive] = useState("");
 
   return (
-    <footer className=" bg-black/90 w-full  px-5">
+    <footer className=" bg-black/90 w-full  px-5 py-3 lg:py-0">
       <div className="md:flex justify-between  items-center p-5">
         {/* Left column */}
         <div className="px-3">
           <img src="/sega-logo.png" alt="SEGA Logo" className="w-32 h-auto" />
         </div>
         <div>
-          <h2 className="text-3xl text-white font-semibold px-15 py-5">
+          <h2 className="text-3xl text-white font-semibold  px-5 lg:px-15 py-5">
             Delivering reliable IT and communication solutions for businesses.
           </h2>
         </div>

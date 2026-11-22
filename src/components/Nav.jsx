@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { IoMenu, IoClose } from "react-icons/io5";
 
 export const Nav = () => {
   const [isactive, setIsactive] = useState("HOME");
+  const [isopen, setIsOpen] = useState(false);
 
   const navLinks = [
     { label: "HOME", to: "/" },
@@ -13,37 +15,99 @@ export const Nav = () => {
   ];
 
   return (
-    // <nav className="fixed bg-transparent backdrop-blur-md py-4 md:py-5 top-0 w-full border-b border-orange-400 z-10">
-    <nav className="fixed top-0 left-0 w-full bg-white py-5  z-30">
-      <header className="flex items-center justify-between w-full max-w-7xl px-6  mx-auto text-black">
-        <a href="/" className="">
-          <Link to="/" className="flex items-center">
-            <img src="/sega-logo.png" alt="SEGA Logo" className="w-32 h-auto" />
-          </Link>
-        </a>
+    <nav className="fixed top-0 left-0 w-full backdrop-blur-md bg-white py-3 z-50">
+      <header className="flex items-center justify-between max-w-8xl px-6 mx-auto text-black">
+        {/* Logo */}
+        <Link to="/" onClick={() => setIsOpen(false)}>
+          <img src="/sega-logo.png" alt="SEGA Logo" className="w-32 h-auto" />
+        </Link>
 
-        <div className="flex  space-x-20">
+        {/* Desktop Navigation */}
+        <div className="hidden md:flex items-center md:space-x-6  lg:space-x-10 xl:space-x-16">
           {navLinks.map((nav) => (
             <Link
               key={nav.label}
               to={nav.to}
-              className={`font-medium ${
-                isactive === nav.label
-                  ? "text-black border-b-2 border-orange-400 hover:text-amber-300"
-                  : " text-black hover:text-orange-400"
-              }`}
               onClick={() => setIsactive(nav.label)}
+              className={`font-medium lg:text-md ${
+                isactive === nav.label
+                  ? "border-b-2 border-orange-400"
+                  : "hover:text-orange-400"
+              }`}
             >
               {nav.label}
             </Link>
           ))}
         </div>
 
-        <a href="/blog">
-          <button className=" border-0 outline-none focus:outline-none rounded-full bg-orange-400  text-white px-5 py-3">
-            Get Started
-          </button>
-        </a>
+        {/* Desktop Button */}
+        <Link
+          to="/blog"
+          className="hidden md:block rounded-full bg-orange-400 text-white px-5 py-3"
+        >
+          Get Started
+        </Link>
+
+        {/* Mobile Menu Button */}
+        <button
+          onClick={() => setIsOpen(true)}
+          className="md:hidden p-2"
+          aria-label="Open navigation menu"
+        >
+          <IoMenu size={28} />
+        </button>
+
+        {/* Mobile Menu */}
+        {isopen && (
+          <>
+            {/* Overlay */}
+            <div
+              onClick={() => setIsOpen(false)}
+              className="fixed inset-0 bg-black/60 z-40"
+            />
+
+            {/* Sidebar */}
+            <div className="fixed top-0 right-0 h-screen w-[75vw] max-w-sm bg-black/90 z-50 flex flex-col items-center py-10">
+              {/* Close Button */}
+              <button
+                onClick={() => setIsOpen(false)}
+                className="absolute top-4 right-4 p-2 text-white  hover:text-orange-200"
+                aria-label="Close navigation menu"
+              >
+                <IoClose size={28} />
+              </button>
+
+              {/* Mobile Links */}
+              <div className="flex flex-col items-center gap-8 mt-12">
+                {navLinks.map((nav) => (
+                  <Link
+                    key={nav.label}
+                    to={nav.to}
+                    onClick={() => {
+                      setIsactive(nav.label);
+                      setIsOpen(false);
+                    }}
+                    className={`text-xl font-medium ${
+                      isactive === nav.label
+                        ? "text-orange-300"
+                        : "text-white hover:text-orange-200"
+                    }`}
+                  >
+                    {nav.label}
+                  </Link>
+                ))}
+
+                <Link
+                  to="/blog"
+                  onClick={() => setIsOpen(false)}
+                  className="rounded-full bg-orange-400 text-white px-6 py-3"
+                >
+                  Get Started
+                </Link>
+              </div>
+            </div>
+          </>
+        )}
       </header>
     </nav>
   );

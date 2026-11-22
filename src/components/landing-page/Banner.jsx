@@ -55,7 +55,7 @@ export const Banner = () => {
         <img
           src={images[currentIndex]}
           alt={`Slide ${currentIndex + 1}`}
-          className="w-full h-[685px] object-cover"
+          className="w-full h-[400px] md:h-[500px] lg:h-[685px] object-cover"
         />
 
         {/* <button
@@ -92,7 +92,7 @@ export const Banner = () => {
       {/* Services Scroll */}
 
       <div className="absolute bottom-0 left-0 w-full z-10 bg-white/70">
-        <div className="relative max-w-7xl mx-auto overflow-hidden">
+        <div className="relative max-w-7xl mx-auto overflow-hidden text-center ">
           <div
             className="flex transition-transform duration-700 ease-in-out"
             style={{
@@ -102,12 +102,12 @@ export const Banner = () => {
             {images_.map((image, index) => (
               <div
                 key={index}
-                className="w-1/4 flex-shrink-0 px-3 py-4 text-center"
+                className="w-1/3 lg:w-1/4 flex-shrink-0 px-3 py-4 text-center flex flex-col items-center justify-center"
               >
                 <img
                   src={image.src}
                   alt={image.name}
-                  className="w-50 h-40 md:h-50 object-cover rounded-full"
+                  className="w-30 h-30 md:w-50 md:h-50 object-cover rounded-full mx-auto"
                 />
 
                 <h3 className="mt-2 text-xs md:text-sm font-semibold text-gray-800 ">
