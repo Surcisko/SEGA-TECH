@@ -14,11 +14,11 @@ import { Partners } from "./components/pages/Partners";
 // max-w-6xl w-full mx-auto
 function App() {
   return (
-    <div className="relative bg-white min-h-screen ">
+    <div className="relative bg-red-600 min-h-screen ">
       <Router>
         <Nav />
 
-        <div className="w-full max-w-8xl mx-auto px-6 md:px-0    pt-20">
+        <div className="w-full max-w-8xl mx-auto px-0 ">
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/products" element={<Products />} />

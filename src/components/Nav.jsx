@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { IoMenu, IoClose } from "react-icons/io5";
+import { IoMenu, IoClose, IoSearch } from "react-icons/io5";
 
 export const Nav = () => {
   const [isactive, setIsactive] = useState("HOME");
@@ -15,15 +15,20 @@ export const Nav = () => {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 w-full backdrop-blur-md bg-white py-3 z-50">
-      <header className="flex items-center justify-between max-w-8xl px-6 mx-auto text-black">
+    <nav className="fixed top-0 left-0 w-full backdrop-blur-md bg-white py-1 lg:py-3 lg:px-2 z-50">
+      {/* <header className="flex items-center justify-between max-w-8xl px-6 mx-auto text-black"> */}
+      <header className="flex items-center justify-between w-full px-5 mx-auto  text-black">
         {/* Logo */}
         <Link to="/" onClick={() => setIsOpen(false)}>
-          <img src="/sega-logo.png" alt="SEGA Logo" className="w-32 h-auto" />
+          <img
+            src="/sega-logo.png"
+            alt="SEGA Logo"
+            className="w-20 lg:w-32 h-auto"
+          />
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center md:space-x-6  lg:space-x-10 xl:space-x-16">
+        <div className="hidden md:flex flex-1 justify-center items-center gap-6 lg:gap-10">
           {navLinks.map((nav) => (
             <Link
               key={nav.label}
@@ -43,19 +48,23 @@ export const Nav = () => {
         {/* Desktop Button */}
         <Link
           to="/blog"
-          className="hidden md:block rounded-full bg-orange-400 text-white px-5 py-3"
+          className="hidden md:block rounded-full bg-orange-400 text-white px-5 py-3 ml-auto"
         >
           Get Started
         </Link>
 
         {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsOpen(true)}
-          className="md:hidden p-2"
-          aria-label="Open navigation menu"
-        >
-          <IoMenu size={28} />
-        </button>
+        <div className="flex flex-row text-center items-center ">
+          <IoSearch className="md:hidden" size={20} lg:size={28} />
+
+          <button
+            onClick={() => setIsOpen(true)}
+            className="md:hidden p-2"
+            aria-label="Open navigation menu"
+          >
+            <IoMenu size={20} lg:size={28} />
+          </button>
+        </div>
 
         {/* Mobile Menu */}
         {isopen && (
@@ -67,7 +76,7 @@ export const Nav = () => {
             />
 
             {/* Sidebar */}
-            <div className="fixed top-0 right-0 h-screen w-[75vw] max-w-sm bg-black/90 z-50 flex flex-col items-center py-10">
+            <div className="fixed top-0 right-0 h-screen w-[75vw] max-w-sm bg-white z-50 flex flex-col items-center py-10">
               {/* Close Button */}
               <button
                 onClick={() => setIsOpen(false)}
