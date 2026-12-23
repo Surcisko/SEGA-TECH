@@ -89,37 +89,14 @@ export const Banner = () => {
           ))}
         </div> */}
         </div>
-        {/* Mobile Overlapping Text Box */}
-        <div
-          className="absolute md:hidden z-20
-    left-1/2 bottom-8 -translate-x-1/2 translate-y-1/2
-    w-[60%] bg-white py-3 rounded-xl shadow-2xl text-center  "
-        >
-          <h2 className="text-[0.7rem] font-bold">
-            Reliable IT & Communication Solutions
-          </h2>
-
-          <p className="text-[0.55rem] text-gray-600 pt-1 pb-2">
-            Reliable IT, CCTV, automation & connectivity for businesses
-          </p>
-
-          <a href="/Contact">
-            <button
-              className=" text-white bg-orange-400
-        hover:bg-orange-500 font-semibold px-4 py-0.5 rounded-md text-[0.9rem]"
-            >
-              Get Started
-            </button>
-          </a>
-        </div>
 
         {/* DESKTOP &TABLET VIEW */}
-        {/* Services Scroll */}
+        {/* Services Scrollz */}
 
-        <div className="hidden md:block absolute bottom-0 left-0 w-full z-10 bg-white/70">
+        <div className="hidden md:block absolute bottom-0 left-0 w-full z-10 bg-white/70 max-w-8xl">
           {/* md: SCREEN SHOW */}
           <div
-            className="hidden md:flex transition-transform duration-700 ease-in-out"
+            className="hidden md:flex transition-transform duration-700 ease-in-out w-full  "
             style={{
               transform: `translateX(-${serviceIndex * 25}%)`,
             }}
@@ -178,6 +155,30 @@ export const Banner = () => {
         <button className="w-fit block mx-auto bg-orange-400 py-3 px-10 text-center text-white hover:bg-gray-500 hover:scale-105 transition-all duration-200 ease-in-out cursor-pointer">
           Read More
         </button>
+
+        {/* Mobile Overlapping Text Box */}
+        <div
+          className="absolute md:hidden z-20
+    left-1/2 bottom-8 -translate-x-1/2 translate-y-1/2
+    w-[60%] bg-white py-3 rounded-xl shadow-2xl text-center  "
+        >
+          <h2 className="text-[0.7rem] font-bold">
+            Reliable IT & Communication Solutions
+          </h2>
+
+          <p className="text-[0.55rem] text-gray-600 pt-1 pb-2">
+            Reliable IT, CCTV, automation & connectivity for businesses
+          </p>
+
+          <a href="/Contact">
+            <button
+              className=" text-white bg-orange-400
+        hover:bg-orange-500 font-semibold px-4 py-0.5 rounded-md text-[0.9rem]"
+            >
+              Get Started
+            </button>
+          </a>
+        </div>
       </div>
     </div>
   );
